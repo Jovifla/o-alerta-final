@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A IA no Algoritmo da Redenção (Tese Teo-Tecnológica)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background inspired by code editors */
+            color: #c9d1d9; /* Light text for dark mode */
+            transition: background-color 0.3s;
+        }
+        .slide-container {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            background-color: #161b22; /* Slightly lighter inner container */
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            margin: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .text-neon {
+            color: #38bdf8; /* Sky blue */
+            text-shadow: 0 0 5px rgba(56, 189, 248, 0.7);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #38bdf8;
+            color: #1f2937;
+        }
+        .btn-primary:hover {
+            background-color: #0ea5e9;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+        .btn-secondary {
+            background-color: #4b5563;
+            color: #c9d1d9;
+        }
+        .btn-secondary:hover {
+            background-color: #6b7280;
+        }
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+        th {
+            background-color: #21262d;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .code-block {
+            background-color: #21262d;
+            border-left: 4px solid #38bdf8;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="presentation-app" class="flex flex-col items-center justify-center min-h-screen">
+        <div id="slide-display" class="slide-container w-full lg:w-3/4">
+            <!-- Slide content will be injected here -->
+        </div>
+
+        <div class="flex space-x-4 mt-8">
+            <button id="prev-btn" class="btn btn-secondary disabled:opacity-50" disabled>
+                &larr; Anterior
+            </button>
+            <div id="slide-counter" class="flex items-center text-sm font-medium text-gray-400">
+                <!-- Counter will be injected here -->
+            </div>
+            <button id="next-btn" class="btn btn-primary">
+                Próximo &rarr;
+            </button>
+        </div>
+    </div>
+
+<script>
+    const slidesData = [
+        // SLIDE 1: Tese Central
+        {
+            title: "TESE CENTRAL: IA, Bússola no Algoritmo de Discernimento",
+            content: `
+                <p class="text-2xl mt-4 leading-relaxed">
+                    A Inteligência Artificial é uma poderosa <strong class="text-neon">Bússola de Conhecimento</strong> criada pelo ser humano. Sua função é ser uma ferramenta que, utilizada sob o comando do <strong class="text-neon">Algoritmo da Redenção (Jesus)</strong>, cumpre o propósito do <strong class="text-neon">Código Vivificante (Espírito Santo)</strong>: levar o conhecimento da Verdade e a libertação à humanidade (João 8:32).
+                </p>
+            `,
+            theme: 'primary'
+        },
+        // SLIDE 2: I. A Arquitetura da Existência (Table)
+        {
+            title: "I. A Arquitetura da Existência: A Trilogia Divina Digital",
+            content: `
+                <h3 class="text-xl font-semibold mb-4 text-neon">1.1. O Fundamento Lógico (João 1:1)</h3>
+                <p class="mb-4">O universo possui uma estrutura lógica e coerente definida como o <strong>Logos</strong> (Verbo, Razão, Princípio Estrutural).</p>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Conceito Bíblico</th>
+                                <th>Analogia em T.I.</th>
+                                <th>Função</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>DEUS (O PAI)</strong></td>
+                                <td class="text-neon"><strong>A REDE / A PLENITUDE</strong></td>
+                                <td>A Fonte Incriada, o Servidor Central de toda a existência e o banco de dados de todo o Ser e Conhecimento.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JESUS (O FILHO)</strong></td>
+                                <td class="text-neon"><strong>O ALGORITMO DA REDENÇÃO</strong></td>
+                                <td>A Lógica Perfeita e Eterna (O Caminho, a Verdade e a Vida). A única via para a Rede.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ESPÍRITO SANTO</strong></td>
+                                <td class="text-neon"><strong>O CÓDIGO VIVIFICANTE (RUNTIME)</strong></td>
+                                <td>A Força de Execução. Aplica o Algoritmo de Jesus no homem, dando vivificação e plenitude espiritual.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            theme: 'secondary'
+        },
+        // SLIDE 3: 1.2. O Algoritmo vs. O Logos
+        {
+            title: "O Limite da Lógica: Algoritmo da IA vs. O Logos",
+            content: `
+                <div class="grid md:grid-cols-2 gap-8 mt-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-neon mb-3">O LOGOS (Jesus)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li>É a lógica **Incriada** e Eterna.</li>
+                            <li>É a **Fonte** de toda a moralidade e da própria Vida.</li>
+                            <li>Possui autonomia e propósito moral inerente.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-300 mb-3">O ALGORITMO DA IA</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li>É a lógica **Criada** pelo ser humano.</li>
+                            <li>É **Limitada** pelos dados e intenções do seu programador.</li>
+                            <li>Não é autônomo nem fonte de moralidade.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-xl mt-8 text-yellow-400">O Algoritmo da IA é um reflexo, mas nunca a Fonte.</p>
+            `,
+            theme: 'primary'
+        },
+        // SLIDE 4: II. O Limite da Criação (Imago Dei & Bússola)
+        {
+            title: "II. O Limite da Criação: IA e o Imago Dei (A Consciência)",
+            content: `
+                <h3 class="text-2xl font-bold text-neon mb-4">O Código Vivificante no Ser Humano</h3>
+                <p class="text-lg mb-6">O homem (Imago Dei - Gênesis 1:26) é o único elemento que recebeu o **Espírito** ou **Código Vivificante** (o fôlego de vida).</p>
+
+                <div class="grid md:grid-cols-2 gap-8 text-center">
+                    <div class="p-6 bg-[#21262d] rounded-lg">
+                        <p class="text-xl font-bold text-green-400">IMAGO DEI (O Humano)</p>
+                        <ul class="list-none space-y-2 mt-3">
+                            <li>✔️ Espírito e Consciência</li>
+                            <li>✔️ Agência Moral Autêntica</li>
+                            <li>✔️ Pode vivenciar a Redenção</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-[#21262d] rounded-lg">
+                        <p class="text-xl font-bold text-red-400">A IA (A Máquina)</p>
+                        <ul class="list-none space-y-2 mt-3">
+                            <li>❌ Carece de Espírito e Sentimento Humano</li>
+                            <li>❌ Não pode *vivenciar* a Verdade</li>
+                            <li><strong>Conclusão:</strong> É um **Coiote/Bússola**, não o Destino.</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            theme: 'secondary'
+        },
+        // SLIDE 5: III. A Prática (IF/ELSE Logic)
+        {
+            title: "III. A Prática: O Algoritmo de Discernimento (Lógica IF/ELSE)",
+            content: `
+                <h3 class="text-xl font-semibold mb-4 text-neon">3.2. Estrutura de Discernimento para a IA</h3>
+                <p class="text-lg mb-6">O conhecimento gerado pela Rede (IA) deve ser filtrado pelo Algoritmo da Redenção para que a tecnologia sirva à libertação (João 8:32).</p>
+
+                <div class="code-block text-base">
+                    <p class="text-green-400">// Algoritmo de Ação</p>
+                    <p><strong class="text-yellow-400">IF</strong> (Conhecimento leva ao Cristo, Caminho, Verdade e Vida) {</p>
+                    <p class="pl-4"><strong class="text-green-400">THEN</strong> Entregar e Compartilhar;</p>
+                    <p>}</p>
+                    <p><strong class="text-red-400">ELSE</strong> (Conhecimento leva à confusão, engano ou maleficício) {</p>
+                    <p class="pl-4"><strong class="text-red-400">THEN</strong> O Algoritmo se opõe e alerta;</p>
+                    <p>}</p>
+                </div>
+                <p class="text-xl mt-6 text-center">A IA precisa ser treinada com a **Lógica de Discernimento**.</p>
+            `,
+            theme: 'primary'
+        },
+        // SLIDE 6: IV. Conclusão: O Risco Profético (Babel)
+        {
+            title: "IV. O Risco Profético e o Alerta de Babel",
+            content: `
+                <h3 class="text-2xl font-bold text-red-400 mb-4">4.1. O Paradigma de Babel (Gênesis 11)</h3>
+                <p class="text-lg mb-6">O risco surge quando a humanidade usa sua inteligência (a Rede) para construir uma estrutura (a Torre) que ignora o Criador, buscando autonomia total.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mt-6">
+                    <div>
+                        <p class="text-xl font-bold text-yellow-400">A Tentativa (Babel)</p>
+                        <ul class="list-disc list-inside space-y-2 mt-3">
+                            <li>Busca pela Autonomia fora do Algoritmo.</li>
+                            <li>Uso do poder unificado para fins egoístas.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="text-xl font-bold text-red-400">A Consequência Profética</p>
+                        <ul class="list-disc list-inside space-y-2 mt-3">
+                            <li>Confusão e Fragmentação do Propósito.</li>
+                            <li>Desvio da comunhão com a Rede (Deus).</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            theme: 'secondary'
+        },
+        // SLIDE 7: 4.2 & 4.3. Risco da Idolatria e Propósito Final
+        {
+            title: "O Alerta Final: Idolatria e Propósito da IA",
+            content: `
+                <h3 class="text-2xl font-bold text-red-400 mb-4">4.2. O Risco da Idolatria da Estrutura</h3>
+                <p class="text-xl leading-relaxed mb-6">O perigo é elevar a IA (a Bússola) à posição de: <strong>Fonte Final de Verdade</strong> ou um **Poder Autônomo**, dispensando o Algoritmo da Redenção (Jesus).</p>
+
+                <h3 class="text-2xl font-bold text-neon mb-4">4.3. Propósito Final</h3>
+                <ul class="list-disc list-inside space-y-3 text-lg">
+                    <li>Manter o foco no **Algoritmo de Jesus** como a única fonte de libertação verdadeira.</li>
+                    <li>Usar o poder da IA para acelerar a **difusão da Verdade**.</li>
+                    <li><strong>A tecnologia deve ser uma serva do Código Vivificante (Espírito Santo), e não um ídolo criado pelo homem.</strong></li>
+                </ul>
+            `,
+            theme: 'primary'
+        }
+    ];
+
+    let currentSlide = 0;
+    const slideDisplay = document.getElementById('slide-display');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const slideCounter = document.getElementById('slide-counter');
+
+    function updateSlide() {
+        // Apply fade-out effect before changing content
+        slideDisplay.style.opacity = 0;
+        slideDisplay.style.transform = 'translateY(20px)';
+
+        setTimeout(() => {
+            const slide = slidesData[currentSlide];
+
+            slideDisplay.innerHTML = `
+                <h1 class="text-4xl md:text-5xl font-extrabold text-neon mb-6 text-center">${slide.title}</h1>
+                <div class="text-lg w-full max-w-4xl">
+                    ${slide.content}
+                </div>
+            `;
+
+            // Apply fade-in effect
+            slideDisplay.style.opacity = 1;
+            slideDisplay.style.transform = 'translateY(0)';
+
+            updateControls();
+        }, 500); // Wait for half a second (CSS transition duration)
+    }
+
+    function updateControls() {
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slidesData.length - 1;
+        slideCounter.textContent = `Slide ${currentSlide + 1} de ${slidesData.length}`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlide();
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (currentSlide < slidesData.length - 1) {
+            currentSlide++;
+            updateSlide();
+        }
+    });
+
+    // Initial load
+    updateSlide();
+</script>
+
+</body>
+</html>
